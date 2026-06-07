@@ -1,0 +1,26 @@
+F(i,j) = image is a function of pixel position
+in every position there will be a different value of pixel.
+
+# Image storing process
+
+CIV/pixel = decimal number (for human understanding)
+= computer যখন তা (uses binary) → more bits used
+to store that binary value → more memory
+required → many experts proposed many
+storing mechanism keeping memory efficiency
+
+# 1-bit memory:
+image system
+0 → pixel → one colour → black/dark
+1 → another pixel → white
+presence of voltage (presents maximum intensity colour)
+0 black/dark   1 white
+
+color depth = the no. of bits required to store one pixel (1 in this case)
+
+image size = m×n × color depth
+(no. of rows = height, no. of columns = width)
+= height of the image × width of the image × color depth.
+= image resolution × color depth
+pixel more → image quality better →
+resolution = number of pixels = m×n = height×width

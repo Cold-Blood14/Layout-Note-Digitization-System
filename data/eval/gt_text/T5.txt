@@ -1,0 +1,24 @@
+1. Describe the relationship between Regular expression(RE) Non-deterministic finit Automata (NFA) and Deterministic finit Automata (DFA)
+
+Ans: Regular Expression:
+
+A regular expression is a formal way to specify a pattern on a set of strings, on a regular language. It defines sequences of characters on patterns using operators like concatenation, alternation and Kleene star.
+
+Nfa det example: (a|b)*d  means {ad, d, bd, ...}
+
+Non-deterministic Finite Automata: (NFA)
+
+An NFA is a type of finite automata where for each state and input symbol, there can be multiple possible transitions, or even no transition at all. NFA is defined by:
+
+→ A finite set of states
+→ An alphabet of input symbols
+→ A transition function that allows multiple or zero transitions for a given state and input symbol.
+→ A start state
+→ A set of accepting states.
+
+exp: (a|b)*a  NFA
+
+s = {0,1}
+S₀ = {0}
+F = {1}
+Σ = {a,b}

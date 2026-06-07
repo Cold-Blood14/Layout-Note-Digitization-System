@@ -1,0 +1,29 @@
+# Layout-Aware Multilingual Academic Note Digitization System
+# Tested with Python 3.10–3.12
+
+# Core
+numpy>=1.24
+pillow>=10.0
+opencv-python>=4.8
+
+# PDF input
+pymupdf>=1.23
+
+# Layout detection (EfficientDet/PubLayNet via LayoutParser)
+layoutparser>=0.3.4
+layoutparser[layoutmodels]>=0.3.4
+
+# OCR — text (handwritten English)
+transformers>=4.40
+# Install PyTorch for your GPU separately. For RTX 50-series (Blackwell):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.6
+
+# OCR — Bangla
+pytesseract>=0.3.10
+# Also install Tesseract OCR system binary + Bengali language pack:
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki  (check "Bengali" during install)
+#   Ubuntu : sudo apt install tesseract-ocr tesseract-ocr-ben
+
+# OCR — math formulas
+pix2tex>=0.1.2

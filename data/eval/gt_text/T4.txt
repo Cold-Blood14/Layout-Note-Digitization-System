@@ -1,0 +1,17 @@
+NFA
+
+DFA   intial State = 1
+ε-closure(1) = {1} = A
+
+State A :
+m: ε-closure(move(A,m)) = ε-closure({1}, m)
+= ε-closure(2)
+= {2,3,4,6,9} = B
+
+n: ε-closure(move(A,n))
+= ε-closure(move{1}, n)
+= There is no transitition for n.
+
+State B :
+m: ε-closure(move(B,m)) = ε-closure(5)
+= {5,8,3,4,6,9} = {3,4,5,6,8,9} = C

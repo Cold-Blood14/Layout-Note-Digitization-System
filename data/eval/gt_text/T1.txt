@@ -1,0 +1,21 @@
+Maximum Likelihood Estimation of Gaussian Model Parameters:
+
+Starting from the cost function:
+$$J(M,\sigma) = \sum_{i=1}^{N} \left( \frac{(x_i - M)^2}{2\sigma^2} + \ln \sigma \right)$$
+
+Solving for Mean ($\hat{M}$):
+
+Using the condition $\frac{\partial J}{\partial M} = 0$ we get,
+$$\frac{\partial}{\partial M}\left( \frac{(x_i - M)^2}{2\sigma^2} \right) = \frac{1}{2\sigma^2} \times 2(x_i - M) \times \left(0 - \frac{\partial M}{\partial M}\right)$$
+$$= -\frac{(x_i - M)}{\sigma^2}$$
+
+$$\frac{\partial}{\partial M}(\ln \sigma) = 0$$
+
+So, $\frac{\partial J}{\partial M} = \sum_{i=1}^{N}\left(-\frac{(x_i - M)}{\sigma^2}\right) = -\frac{1}{\sigma^2}\sum_{i=1}^{N}(x_i - M)$
+
+Since, $\frac{\partial J}{\partial M} = 0$
+$$\Rightarrow \frac{1}{\sigma^2}\sum_{i=1}^{N}(x_i - M) = 0$$
+$$\Rightarrow \sum_{i=1}^{N}(x_i - M) = 0$$
+$$\Rightarrow \sum_{i=1}^{N} x_i - NM = 0$$
+
+$$\therefore \left[\hat{M} = \frac{1}{N}\sum_{i=1}^{N} x_i\right], \text{ which is the mean vector}$$

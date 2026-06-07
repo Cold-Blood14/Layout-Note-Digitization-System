@@ -1,0 +1,50 @@
+CG CSE-4015
+Date: 05/02/2026
+
+Theme:
+
+4 coordinate systems
+i. Object → coordinate system
+on an object/based
+on an object
+ii. World
+iii. Device/window → 2D coordinate
+system(x,y)
+iv. Viewport
+
+[FIGURE]
+
+In world coordinate
+system, the ranges
+of the 3-coordinate
+systems are
+x ∈ [-∞, +∞]
+y ∈ [-∞ , ∞]
+z ∈ [-∞,+∞]
+
+In Device/Window
+Coordinate-system:
+x ∈ [-xmin to +xmax]
+y ∈[-ymin to +ymax]
+
+Device coordinate system is the normalized version
+of window.
+
+2 major parts of graphics
+1. Capturing picture
+from world coordinate
+System, a portion of
+that world will be
+captured → window
+(2D হয়ে যাবে),
+এবং পরিবর্তন করে
+এটাকে কিভাবে display করবো
+on the screen
+(viewport)
+
+2. pictures /graphics গুলো কীভাবে store করবো + 
+display করবো
+
+(We capture a
+window from world)
+→ then convert it to viewport

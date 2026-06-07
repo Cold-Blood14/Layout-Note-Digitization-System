@@ -1,0 +1,24 @@
+Ans to the ques no 3
+
+Given, Ra = Rf= 0.5 Ω, V = 450 V  
+Taking the case where input current is 20A, Tsh = 150  
+
+we get.  
+Motor input = 430 × 20 = 9000 W  
+Field and Cu losses = 2×0.5² = 200W  
+Output = 9ooo – 2oo = 8800 W  
+
+Now, Tsh × 2πN / 60 = Output  
+∴ N = Output × 60 / Tsh  
+= 88oo / 45o × 6o / 2×3146  
+= 560.224 r.p.m.  
+
+Following this process, we can calculate the values for all given cases.  
+The values are as given below:
+
+| Current (A) | 20    | 30    | *40*   | 50     | 60     |
+|-------------|-------|-------|--------|--------|---------|
+| Torque (N-m)| 15o   | 250   | 350    | **500** | 650     |
+|| Speed (r.p.m.) | 56o.22 | 5oa.-l | 485.69 | 425.93 | 392.75 |
+
+To match the graph we have started from 15O Torque and 325 r.p.m in X-axis and Y axis respectively while counting 1 sq unit as 10 and 5 units in said order.

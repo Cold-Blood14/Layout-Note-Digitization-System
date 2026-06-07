@@ -1,0 +1,9 @@
+NRZ-I
+Bipolar-
+AMI
+Pseudo-
+ternary
+Manchester
+Diff.Manch
+
+[FIGURE]

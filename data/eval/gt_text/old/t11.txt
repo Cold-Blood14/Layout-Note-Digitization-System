@@ -1,0 +1,29 @@
+CAN and I2C Bus both have many similarities like shared communication channels, serial communication system and being a network for multiple components. But there are many core differences in their operation. Some of them are discussed hereby,
+
+1. Communication Model/System: the bus based communication
+
+CAN: CAN is a broadcast type of Bus. Here, communication is broadcast messages. Everyone in the system network can hear the message but accepts only relevant ones.
+
+① Broadcast communication  
+② No specific addressing, messages are received and transmitted by identifier.  
+③ Multiple node can receive a message.
+
+I2C: I2C bus is not a broadcast type, rather point-to-point communication in done via addressing. Master specifically addresses a slave and communicates with it.
+
+① Point-to-point Communication  
+② Master specifically addressess the slaves.  
+④ Only one slave will receive data during transfer repetition is occurring in broadcasting.
+
+2. Shared Channel Control : Control of the bus while transmission
+
+CAN
+
+① Any node can attempt to send data  
+② Decentralized communication, no single node controls the bus  
+③ When multiple nodes want to access the bus, ID arbitration occurs  
+
+I2C
+
+① Only addressed slave node can use the bus  
+② Centralized communication, master/slave control channel communication  
+③ When multiple µCs want to access-the bus, SDA Line arbitration occurs

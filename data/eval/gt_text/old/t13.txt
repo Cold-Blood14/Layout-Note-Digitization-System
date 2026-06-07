@@ -1,0 +1,10 @@
+7. Extended Comparison
+
+| CAN | I2C |
+| --- | --- |
+| ① Bus doesn't have any addressing system, only ID-field. for msg relevance. | ① Bus has dedicated 7-10 bits slave address with special addresses (reserved) |
+| ② CAN Bus works in differential signaling, voltage measured by CANH - CANL. | ② I2C bus works in a single data line, works using pull-up resistors in a open-ended drain. |
+| ③ Immunity to electromagnetic interference due to differential nature | ③ Pull-up resistors and open drain configuration ensure correct functionality. |
+| ④ Seperate CAN Transceiver required to convert logic levels to CANH, CANL signals and vice versa for bus communication | ④ Devices can directly talk to the SDA without any conversion. |
+| ⑤ Complex hardware design: Node → host CPU → Host Interface → CAN Controller → CAN Transceiver → Bus → CAN | ⑤ Simple hardware design: Devices directly connect with the bus. |
+| ⑥ Speed depends on bus length, varies from 1 Mbps (40 m) to 50 kbps (1km) | ⑥ Speed depends on I2C mode: Classic: 100 kbps, Fast: 400 kbps, High Speed: upto 3.4 Mbps |

@@ -1,0 +1,23 @@
+Md Spondon Sarwar
+2252421017
+
+A comparative analysis between CAN and I²C Bus
+
+CAN Bus: CAN Bus on Controller Area Network is an important embedded protocol –for automotive design; allowed for standard communication between MCs and devices. Here, devices are connected via the CAN Bus via a CAN controller and a CAN transceiver. This allows seamless communication between the CAN Bus and the nodes. Sample Architecture.
+
+[FIGURE]
+
+I²C Bus: The Inter Integrated Circuit Bus is a small area network connecting ICs and other electronic components in an embedded system. It is a simple 2-wire communication system that is utilized in Printed Circuit Boards (PCB) and small systems.
+
+SDA → Data Line , SCL → Clock Line . Sample Architecture.
+
+[FIGURE]
+
+
+* → Master(s)
+
++ Rp → Pull-up resistors
+
+SDA → data line
+
+SCL → clock line

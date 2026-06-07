@@ -1,0 +1,79 @@
+EVALUATION WORKFLOW
+===================
+
+Eval set: t1.png ... t15.png in this folder (frozen; do not change).
+Harness:  scripts/evaluate.py + scripts/eval_metrics.py (verified correct).
+The harness scores pipeline JSON against your references. It does NOT run the
+model, so you produce the JSON first. Evaluation itself needs no GPU.
+
+---------------------------------------------------------------------------
+STEP 1  Produce system outputs (needs your GPU)
+---------------------------------------------------------------------------
+From the project root:
+
+    run_eval.bat
+
+This runs every page in BOTH arms and writes:
+    out_hybrid\t1.json ... t15.json   (layout-aware system)
+    out_vlm\t1.json    ... t15.json   (whole-page VLM baseline)
+
+---------------------------------------------------------------------------
+STEP 2  Text ground truth -> data/eval/gt_text/<stem>.txt
+---------------------------------------------------------------------------
+One .txt per page, correct transcription in reading order.
+
+Fastest honest method (seed then correct):
+    python -m scripts.make_gt_seed --from out_vlm --out data/eval/gt_text
+    # then hand-correct EVERY line of each .txt against the image.
+
+Rules:
+    - Bangla as Bangla Unicode, English as Latin; never transliterate.
+    - Preserve word order across code-switches.
+    - Figures contribute no text; transcribe diagram LABELS only.
+    - Math in LaTeX, single-dollar inline and double-dollar display, to match
+      the system convention. Equation-heavy pages are a known hard subset.
+    - Whitespace is collapsed by the scorer; do not fuss over spacing.
+    - NFC normalization is automatic (essential for Bangla); do not disable.
+
+For maximum rigor, transcribe blind (skip make_gt_seed). Disclose method.
+
+---------------------------------------------------------------------------
+STEP 3  Region ground truth (OPTIONAL) -> data/eval/gt_regions/ or COCO
+---------------------------------------------------------------------------
+Only needed for layout IoU / precision / recall. Two formats:
+    - Per-page JSON: data/eval/gt_regions/<stem>.json
+        {"image_size": [W, H],
+         "regions": [{"bbox": [x1,y1,x2,y2], "type": "Text"}, ...]}
+    - Or a single Roboflow/COCO export passed via --coco.
+
+COORDINATE-FRAME CAVEAT (important):
+    The pipeline deskews internally, which rotates/shifts predicted boxes,
+    while you label the ORIGINAL image. IoU is only valid if both live in the
+    same frame. For near-straight pages this is negligible. For visibly
+    skewed pages, region IoU will be wrong. Options:
+      (a) restrict region eval to near-straight pages, or
+      (b) add a --no-deskew flag to the pipeline for the region run.
+    CER/WER are unaffected by deskew, so Step 2 is always valid.
+
+---------------------------------------------------------------------------
+STEP 4  Score
+---------------------------------------------------------------------------
+Recognition only (always valid):
+
+    python -m scripts.evaluate ^
+        --gt-text data/eval/gt_text ^
+        --system hybrid=out_hybrid ^
+        --system vlm=out_vlm ^
+        --out outputs/eval
+
+With region eval (after Step 3):
+
+    python -m scripts.evaluate ^
+        --gt-text data/eval/gt_text ^
+        --gt-regions data/eval/gt_regions ^
+        --system hybrid=out_hybrid ^
+        --system vlm=out_vlm ^
+        --region-system hybrid ^
+        --out outputs/eval
+
+Outputs: outputs/eval/results.md (paste into the report), ocr.csv, regions.csv.

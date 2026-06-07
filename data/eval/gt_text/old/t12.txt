@@ -1,0 +1,12 @@
+I2C Data Format
+
+//// by master A/A` ACK / NACK 
+Data and ACK signal will always from opposite ends
+
+5. Synchronization
+CAN: CAN bus is asynchronous in the global configuration. But the nodes and their corresponding CAN controller are synchronous with edge. That’s why CAN Bus is globally-asynchronous.
+I²C: The SCL is the global clock—for all devices connected to the bus. The SCL is controlled by the master of the I²C Bus. Thus, I²C Bus is synchronous.
+
+6. Error Detection and Handling:
+CAN: CAN data-frame have separate CRC-field for data correct checking and error detection. Also, there is a dedicated ACK field—to ensure data-flow control. Upon error detection, receiver sends ERROR-frame, making CAN secure and fault-proof!
+I²C : I²C detects data-transmission errors by ACK/NACK. In the data-frame, there is no dedicated error correction-field , making I²C less prone to correct data errors.

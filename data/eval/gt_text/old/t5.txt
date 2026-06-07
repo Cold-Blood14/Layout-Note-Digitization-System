@@ -1,0 +1,14 @@
+ES = 5
+$EF=21^{\text{?}}$
+LS = 11
+LF = 19
+
+ES, EF, LS, LF
+Given the diagram below, find out on
+
+[FIGURE]
+
+maximum time will be taken for going forward
+
+Critical path is A-C-E-G
+Duration of the project is 22 days

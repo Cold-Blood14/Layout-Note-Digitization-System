@@ -1,0 +1,22 @@
+Some ps will generate strong signal, some weak signal → ps will generated voltage corresponding to the signals → according to the voltage each ps will generate a certain numerical value (decimal for human understanding)
+
+Strong signal = high colour intensity value
+
+Weak signal = low colour-intensity value
+
+CIV
+
+Each CIV will represent each & points (or dots) which will ultimately form an image
+
+*What is an image?
+
+→ An image is a collection of colour-intensity values, each representing a point of the image or 2D array of pixels
+
+* Colour intensity value = smallest unit (point)
+column(i,j) → variable of image = picture element = pixel
+
+যেকোনো ps location(i,j)
+
+[FIGURE]
+
+Image is a function of pixel position of the array

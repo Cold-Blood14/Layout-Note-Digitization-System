@@ -1,0 +1,21 @@
+# Hypergeometric Distributions:
+
+$P(X=x) = h(x; n, M, N)$
+
+$\frac{\binom{M}{x} \binom{N-M}{n-x}}{\binom{n}{N}}$
+
+$N=$ total  
+$n=$ picked PV  
+$M=$ success  
+
+$E(X) = n \frac{M}{N} = np$  
+$V(X) = (\frac{N-n}{N-1}) n \frac {M}{N}(1-\frac{M }{N})$  
+$= (\frac{ N-n}{N -1 })np(1-p)$
+
+# Negative Binomial distribution:
+
+nb $(x; r,p) = \binom{x+r-1}{r-1} p^r (1-p)^x$
+
+$E(X)=\frac{r(1-p)}{p}$
+
+$V(X)=\dfrac{r (1 - p )}{p^{2}}$
